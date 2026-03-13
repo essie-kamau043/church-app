@@ -39,10 +39,10 @@ function Contact() {
       <section className="social-media">
         <h2>Follow Us</h2>
         <div className="social-links">
-          <a href="#" className="social-btn">Facebook</a>
-          <a href="#" className="social-btn">Instagram</a>
-          <a href="#" className="social-btn">YouTube</a>
-          <a href="#" className="social-btn">Twitter</a>
+        <a href="https://www.facebook.com/yourchurch" target="_blank" rel="noreferrer" className="social-btn">Facebook</a>
+<a href="https://www.instagram.com/yourchurch" target="_blank" rel="noreferrer" className="social-btn">Instagram</a>
+<a href="https://www.youtube.com/@yourchurch" target="_blank" rel="noreferrer" className="social-btn">YouTube</a>
+<a href="https://www.twitter.com/yourchurch" target="_blank" rel="noreferrer" className="social-btn">Twitter</a>
         </div>
       </section>
     </div>
