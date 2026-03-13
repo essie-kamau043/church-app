@@ -1,0 +1,192 @@
+/* Color Variables */
+:root {
+    --primary-red: #DC143C;
+    --primary-blue: #1E3A8A;
+    --light-blue: #3B82F6;
+    --white: #FFFFFF;
+    --light-gray: #F3F4F6;
+    --text-dark: #1F2937;
+  }
+  
+  .pastors-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    min-height: calc(100vh - 200px);
+    background: var(--light-gray);
+  }
+  
+  .pastors-page h1 {
+    text-align: center;
+    color: var(--primary-blue);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+  }
+  
+  .pastors-page h1::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 5px;
+    background: var(--primary-red);
+    margin: 1.5rem auto;
+    border-radius: 3px;
+  }
+  
+  .pastors-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    line-height: 1.8;
+  }
+  
+  .pastors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  
+  .pastor-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s ease;
+    border: 3px solid transparent;
+  }
+  
+  .pastor-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 40px rgba(30, 58, 138, 0.3);
+    border-color: var(--primary-red);
+  }
+  
+  .pastor-image-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    background: linear-gradient(135deg, 
+      var(--primary-blue) 0%, 
+      var(--primary-red) 100%);
+  }
+  
+  .pastor-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.4s ease;
+  }
+  
+  .pastor-card:hover img {
+    transform: scale(1.1);
+  }
+  
+  .pastor-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--primary-red);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .pastor-info {
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .pastor-card h3 {
+    color: var(--primary-blue);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+  }
+  
+  .pastor-card .title {
+    color: var(--primary-red);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .pastor-card .bio {
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .pastor-contact {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--light-gray);
+  }
+  
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+  
+  .contact-icon:hover {
+    background: var(--primary-red);
+    transform: scale(1.1);
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 5rem 0;
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+  }
+  
+  .error-message {
+    text-align: center;
+    padding: 3rem;
+    color: var(--primary-red);
+    font-size: 1.3rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  @media screen and (max-width: 768px) {
+    .pastors-page {
+      padding: 2rem 1rem;
+    }
+  
+    .pastors-page h1 {
+      font-size: 2.2rem;
+    }
+  
+    .pastors-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  
+    .pastor-image-container {
+      height: 300px;
+    }
+  }

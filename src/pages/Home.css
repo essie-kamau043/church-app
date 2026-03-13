@@ -1,0 +1,406 @@
+/* Color Variables - Red, Blue, White Theme */
+:root {
+  --primary-red: #DC143C;
+  --primary-blue: #1E3A8A;
+  --light-blue: #3B82F6;
+  --dark-blue: #1E40AF;
+  --white: #FFFFFF;
+  --light-gray: #F3F4F6;
+  --text-dark: #1F2937;
+}
+
+.home-page {
+  min-height: calc(100vh - 200px);
+}
+
+/* Hero Section with Church Background */
+.hero-section {
+  position: relative;
+  background-image: url('../images/pulpit.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  padding: 8rem 2rem;
+  text-align: center;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+    rgba(30, 58, 138, 0.85) 0%,
+    rgba(220, 20, 60, 0.75) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.church-logo {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 2rem;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: 800;
+}
+
+.hero-section p {
+  font-size: 1.5rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.95;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button.primary {
+  background: var(--primary-red);
+  color: white;
+}
+
+.cta-button.primary:hover {
+  background: #B91C1C;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+}
+
+.cta-button.secondary {
+  background: white;
+  color: var(--primary-blue);
+}
+
+.cta-button.secondary:hover {
+  background: var(--light-gray);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Features Section */
+.features-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  background: white;
+}
+
+.features-section h2 {
+  text-align: center;
+  color: var(--primary-blue);
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.features-section h2::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: var(--primary-red);
+  margin: 1rem auto;
+  border-radius: 2px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+  border-top: 5px solid var(--primary-blue);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 30px rgba(30, 58, 138, 0.3);
+  border-top-color: var(--primary-red);
+}
+
+.feature-icon-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.feature-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  color: var(--primary-blue);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.feature-card p {
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.feature-link {
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.feature-link:hover {
+  color: var(--primary-blue);
+}
+
+/* Church Image Section */
+.church-image-section {
+  padding: 0;
+  margin: 4rem 0;
+}
+
+.church-image-container {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 500px;
+  overflow: hidden;
+}
+
+.church-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.church-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top,
+    rgba(30, 58, 138, 0.95) 0%,
+    transparent 100%);
+  padding: 3rem;
+  color: white;
+  text-align: center;
+}
+
+.church-image-overlay h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.church-image-overlay p {
+  font-size: 1.3rem;
+  opacity: 0.95;
+}
+
+/* Info Section */
+.info-section {
+  background: var(--light-gray);
+  padding: 4rem 2rem;
+}
+
+.info-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.info-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid var(--primary-red);
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(220, 20, 60, 0.2);
+}
+
+.info-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.info-card h3 {
+  color: var(--primary-blue);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.info-card p {
+  color: var(--text-dark);
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.info-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.info-link:hover {
+  color: var(--primary-blue);
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg,
+    var(--primary-blue) 0%,
+    var(--primary-red) 100%);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.cta-section p {
+  font-size: 1.3rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.95;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-primary,
+.cta-secondary {
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-primary {
+  background: white;
+  color: var(--primary-blue);
+}
+
+.cta-primary:hover {
+  background: var(--light-gray);
+  transform: translateY(-3px);
+}
+
+.cta-secondary {
+  background: transparent;
+  color: white;
+  border: 3px solid white;
+}
+
+.cta-secondary:hover {
+  background: white;
+  color: var(--primary-blue);
+  transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .hero-section {
+    padding: 5rem 1.5rem;
+    min-height: 500px;
+    background-attachment: scroll; /* fixed doesn't work well on mobile */
+  }
+
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-section p {
+    font-size: 1.2rem;
+  }
+
+  .church-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .features-section h2,
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .church-image-container {
+    height: 350px;
+  }
+
+  .church-image-overlay h2 {
+    font-size: 1.8rem;
+  }
+
+  .church-image-overlay p {
+    font-size: 1.1rem;
+  }
+}

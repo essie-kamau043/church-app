@@ -1,0 +1,130 @@
+.sermons-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    min-height: calc(100vh - 200px);
+  }
+  
+  .sermons-page h1 {
+    text-align: center;
+    color: #2d3748;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .sermons-page h1::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 1rem auto;
+    border-radius: 2px;
+  }
+  
+  .sermons-list {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .sermon-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 5px solid #667eea;
+  }
+  
+  .sermon-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+  }
+  
+  .sermon-card h3 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .sermon-card .pastor {
+    color: #667eea;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+  
+  .sermon-card .date {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  
+  .sermon-card .description {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  
+  .media-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .media-links a {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .media-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 5rem 0;
+    font-size: 1.5rem;
+    color: #667eea;
+  }
+  
+  .no-sermons {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #718096;
+    font-size: 1.2rem;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .sermons-page {
+      padding: 2rem 1rem;
+    }
+  
+    .sermons-page h1 {
+      font-size: 2rem;
+    }
+  
+    .sermon-card {
+      padding: 1.5rem;
+    }
+  
+    .media-links {
+      flex-direction: column;
+    }
+  
+    .media-links a {
+      text-align: center;
+      justify-content: center;
+    }
+  }
