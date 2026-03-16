@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
-
+import logoImg from "../images/dc-logo.jpeg";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -11,9 +11,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <Link to="/" className="nav-logo" onClick={closeMenu}>
-          ✝ CITAM
-        </Link>
+        <img src={logoImg} alt="Church Logo" className="church-logo" />
 
         {/* Hamburger button — visible only on mobile via CSS */}
         <button
