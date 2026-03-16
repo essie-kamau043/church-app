@@ -13,7 +13,7 @@
   min-height: calc(100vh - 200px);
 }
 
-/* Hero Section with Church Background */
+/* Hero Section */
 .hero-section {
   position: relative;
   background-image: url('../images/pulpit.jpeg');
@@ -31,10 +31,7 @@
 
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   background: linear-gradient(135deg,
     rgba(30, 58, 138, 0.85) 0%,
     rgba(220, 20, 60, 0.75) 100%);
@@ -44,6 +41,7 @@
   position: relative;
   z-index: 2;
   max-width: 800px;
+  width: 100%; /* ← prevents overflow on narrow screens */
 }
 
 .church-logo {
@@ -137,7 +135,8 @@
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* ↓ clamp min to 200px so cards never force the grid wider than the viewport */
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 2.5rem;
   margin-top: 3rem;
 }
@@ -213,9 +212,7 @@
 
 .church-image-overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 0; left: 0; right: 0;
   background: linear-gradient(to top,
     rgba(30, 58, 138, 0.95) 0%,
     transparent 100%);
@@ -245,7 +242,8 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* ↓ same min() trick */
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 2rem;
 }
 
@@ -357,12 +355,12 @@
   transform: translateY(-3px);
 }
 
-/* Responsive Design */
+/* ── Responsive ── */
 @media screen and (max-width: 768px) {
   .hero-section {
     padding: 5rem 1.5rem;
     min-height: 500px;
-    background-attachment: scroll; /* fixed doesn't work well on mobile */
+    background-attachment: scroll;
   }
 
   .hero-section h1 {
@@ -383,6 +381,11 @@
     align-items: center;
   }
 
+  .cta-button {
+    width: 100%;
+    text-align: center;
+  }
+
   .features-section h2,
   .cta-section h2 {
     font-size: 2rem;
@@ -396,11 +399,60 @@
     height: 350px;
   }
 
+  .church-image-overlay {
+    padding: 1.5rem;
+  }
+
   .church-image-overlay h2 {
     font-size: 1.8rem;
   }
 
   .church-image-overlay p {
     font-size: 1.1rem;
+  }
+
+  .cta-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-section p {
+    font-size: 1.1rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hero-section h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-section p {
+    font-size: 1rem;
+  }
+
+  .features-section {
+    padding: 3rem 1rem;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  .info-section {
+    padding: 3rem 1rem;
+  }
+
+  .info-card {
+    padding: 1.5rem;
   }
 }

@@ -1,30 +1,50 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
-import logoImg from '../images/dc-logo.jpeg';
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <Link to="/" className="nav-logo">
-          <img src={logoImg} alt="Church Logo" className="church-logo" />
+        <Link to="/" className="nav-logo" onClick={closeMenu}>
+          ✝ CITAM
         </Link>
-        <ul className="nav-menu">
-          <li className="nav-item">
-            <Link to="/" className="nav-link">Home</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/pastors" className="nav-link">Pastors</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/sermons" className="nav-link">Sermons</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/bible" className="nav-link">Bible</Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/contact" className="nav-link">Contact</Link>
-          </li>
+
+        {/* Hamburger button — visible only on mobile via CSS */}
+        <button
+          className={`nav-toggle ${menuOpen ? 'open' : ''}`}
+          onClick={() => setMenuOpen(prev => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul className={`nav-menu ${menuOpen ? 'open' : ''}`}>
+          {[
+            { path: '/',         label: 'Home'    },
+            { path: '/pastors',  label: 'Pastors' },
+            { path: '/sermons',  label: 'Sermons' },
+            { path: '/bible',    label: 'Bible'   },
+            { path: '/contact',  label: 'Contact' },
+          ].map(({ path, label }) => (
+            <li className="nav-item" key={path}>
+              <Link
+                to={path}
+                className={`nav-link ${location.pathname === path ? 'active' : ''}`}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>

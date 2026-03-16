@@ -1,90 +1,151 @@
 :root {
-    --primary-red: #DC143C;
-    --primary-blue: #1E3A8A;
-    --white: #FFFFFF;
+  --primary-red: #DC143C;
+  --primary-blue: #1E3A8A;
+  --white: #FFFFFF;
+}
+
+.navbar {
+  background: linear-gradient(135deg,
+    var(--primary-blue) 0%,
+    var(--primary-red) 100%);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo:hover {
+  opacity: 0.9;
+}
+
+/* ── Hamburger button (hidden on desktop) ── */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1100;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate hamburger → X when open */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* ── Nav menu ── */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 768px) {
+  .nav-toggle {
+    display: flex; /* show hamburger */
   }
-  
-  .navbar {
-    background: linear-gradient(135deg, 
-      var(--primary-blue) 0%, 
-      var(--primary-red) 100%);
-    padding: 1rem 2rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-  }
-  
-  .nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
-  .nav-logo {
-    color: white;
-    font-size: 2rem;
-    font-weight: 800;
-    text-decoration: none;
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .nav-logo:hover {
-    opacity: 0.9;
-  }
-  
+
   .nav-menu {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
+    position: absolute;
+    top: 100%; /* drop just below the navbar */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: linear-gradient(160deg,
+      var(--primary-blue) 0%,
+      var(--primary-red) 100%);
+    padding: 1rem 0;
+    gap: 0;
+    /* hidden by default */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   }
-  
-  .nav-item {
-    margin: 0;
+
+  /* opened state toggled via JS class */
+  .nav-menu.open {
+    max-height: 400px;
+    padding: 1rem 0;
   }
-  
+
   .nav-link {
-    color: white;
-    text-decoration: none;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
-    transition: all 0.3s ease;
+    padding: 1rem 2rem;
+    border-radius: 0;
+    font-size: 1.05rem;
   }
-  
+
   .nav-link:hover {
-    background: rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
+    transform: none;
+    background: rgba(255, 255, 255, 0.2);
   }
-  
-  .nav-link.active {
-    background: rgba(255, 255, 255, 0.35);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  @media screen and (max-width: 768px) {
-    .nav-container {
-      flex-wrap: wrap;
-    }
-  
-    .nav-menu {
-      flex-direction: column;
-      width: 100%;
-      text-align: center;
-      margin-top: 1rem;
-      gap: 0.5rem;
-    }
-  
-    .nav-link {
-      display: block;
-      padding: 1rem;
-    }
-  }
+}
